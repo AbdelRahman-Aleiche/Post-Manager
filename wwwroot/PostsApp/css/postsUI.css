@@ -1,0 +1,114 @@
+.PostContainer {
+    position: relative;
+    background-color: #fff;
+    border-radius: 8px;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.1);
+    max-width: 90%;
+    margin: 40px auto;
+    overflow: hidden;
+}
+
+
+.PostCategory {
+    color: #2a4bff;
+    text-transform: uppercase;
+    font-size: 0.85rem;
+    font-weight: 600;
+    padding: 10px 15px 0;
+}
+
+.PostTitle {
+    font-size: 1.6rem;
+    font-weight: 700;
+    color: #111;
+    padding: 0 15px 10px;
+    line-height: 1.3;
+}
+
+.PostImage {
+    width: 100%;
+    height: auto;
+    display: block;
+    object-fit: cover;
+}
+
+
+.PostDate {
+    font-size: 0.8rem;
+    color: #777;
+    margin: 8px 15px;
+}
+
+
+.PostContent {
+    padding: 10px 15px 20px;
+    line-height: 1.6;
+    font-size: 1rem;
+    color: #333;
+    transition: height 0.3s ease, overflow 0.3s ease;
+}
+
+.hideExtra {
+    max-height: 5em;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    display: -webkit-box;
+    -webkit-line-clamp: 3;
+    -webkit-box-orient: vertical;
+}
+
+.showExtra {
+    max-height: none;
+    overflow: visible;
+}
+
+
+.ToggleExpand {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin-bottom: 15px;
+    cursor: pointer;
+    color: #2a4bff;
+    font-weight: 600;
+    font-size: 1.1rem;
+    transition: color 0.2s ease;
+}
+
+.ToggleExpand:hover {
+    color: #1a34b8;
+}
+
+.PostCommandPanel {
+    position: absolute;
+    top: 8px;
+    right: 10px;
+    display: flex;
+    gap: 8px;
+}
+
+.PostCommandPanel .cmdIcon {
+    display: none;
+}
+
+.PostContainer:hover .cmdIcon {
+    display: inline-block;
+    cursor: pointer;
+}
+#postForm textarea {
+    width: 100%;
+    min-height: 200px;
+    resize: vertical;   
+    padding: 10px;
+    box-sizing: border-box;
+}
+
+@media (max-width: 600px) {
+    .PostContainer {
+        margin: 20px;
+    }
+
+    .PostTitle {
+        font-size: 1.3rem;
+    }
+}

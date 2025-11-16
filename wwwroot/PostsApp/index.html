@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="fr">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Fil d'actualité</title>
+
+  <link rel="icon" href="news-logo.png" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/css/bootstrap.min.css" />
+  <link rel="stylesheet" href="https://code.jquery.com/ui/1.13.2/themes/base/jquery-ui.css" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+  <link rel="stylesheet" href="css/app.css" />
+  <link rel="stylesheet" href="css/postsUI.css" />
+</head>
+
+<body>
+  <div id="main">
+    <div id="header">
+      <div id="headerLeft">
+        <img src="news-logo.png" class="appLogo" alt="" title="Fil de nouvelles" />
+        <h4 id="actionTitle" class="titlePost">Fil de nouvelles</h4>
+      </div>
+
+      <div id="headerRight">
+        <!-- Bouton Rechercher -->
+        <i class="cmdIcon fa fa-magnifying-glass" id="searchIcon" title="Rechercher"></i>
+
+        <!-- Bouton Ajouter -->
+        <i class="cmdIcon fa fa-plus" id="createPost" title="Ajouter une nouvelle"></i>
+
+        <!-- Check et annuler -->
+        <i class="cmdIcon fa fa-check" id="commitCheck" title="Enregistrer"></i>
+        <i class="cmdIcon fa fa-xmark" id="abort" title="Annuler"></i>
+
+        <!-- Menu catégories -->
+        <div class="dropdown" id="categoriesMenu">
+          <div data-bs-toggle="dropdown" aria-expanded="false">
+            <i class="cmdIcon fa fa-ellipsis-vertical"></i>
+          </div>
+          <div class="dropdown-menu noselect" id="DDMenu">
+            <div class="dropdown-item menuItemLayout" id="aboutCmd">
+              <i class="menuIcon fa fa-info-circle mx-2"></i> À propos
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <!-- Barre de recherche visible dynamiquement -->
+    <div id="dynamicSearchBar" style="display: none">
+      <div id="dynamicSearchContainer">
+        <input type="text" id="dynamicSearchInput" class="form-control" placeholder="Rechercher..." />
+        <i class="fa fa-xmark" id="clearSearch" title="Effacer"></i>
+      </div>
+    </div>
+    <div id="content">
+      <!-- Panneau de défilement des posts -->
+      <div id="scrollPanel">
+        <div id="itemsPanel">
+          <!-- Template de post (caché, utilisé par le JavaScript) -->
+          <div class="PostRow" id="sample" style="display: none">
+            <div class="PostContainer noselect">
+              <div class="PostHeader">
+                <span class="PostCategory"></span>
+                <span class="PostDate"></span>
+              </div>
+              <h3 class="PostTitle"></h3>
+              <img class="PostImage" src="" alt="Image de la nouvelle" />
+              <p class="PostText"></p>
+              <div class="PostCommandPanel">
+                <span class="editCmd cmdIcon fa fa-pencil" editPostId="0" title="Modifier"></span>
+                <span class="deleteCmd cmdIcon fa fa-trash" deletePostId="0" title="Effacer"></span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Conteneur des formulaires et pages spéciales -->
+      <div id="forms">
+        <!-- Formulaire de création/modification/suppression -->
+        <div id="postForm"></div>
+        <!-- Page À propos -->
+        <div id="aboutContainer" class="aboutContainer">
+          <h2>Gestionnaire de nouvelles</h2>
+          <hr />
+          <p>
+            Petite application de fil de nouvelles à titre de démonstration
+            d'une interface monopage réactive.
+          </p>
+          <p>Auteurs: AbdelRahman Aleiche & William Julien</p>
+          <p>Collège Lionel-Groulx, automne 2025</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Scripts -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="https://code.jquery.com/jquery-3.7.0.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery.maskedinput/1.4.1/jquery.maskedinput.js"></script>
+  <script src="https://code.jquery.com/ui/1.13.2/jquery-ui.js"></script>
+  <script src="js/Posts_API.js"></script>
+  <script src="js/dateUtilities.js"></script>
+  <script src="js/pageManager.js"></script>
+  <script src="js/validation.js"></script>
+  <script src="js/imageControl.js"></script>
+  <script src="js/siteUI.js"></script>
+  <script>
+    let scrollTimeout;
+
+    function installScrollSaver() {
+      const scrollPanel = document.getElementById("scrollPanel");
+      if (!scrollPanel) return;
+
+      scrollPanel.addEventListener("scroll", () => {
+        clearTimeout(scrollTimeout);
+        scrollTimeout = setTimeout(() => {
+          localStorage.setItem("scrollPanelScroll", scrollPanel.scrollTop);
+        }, 200);
+      });
+    }
+
+    function restoreScrollPosition() {
+      const scrollPanel = document.getElementById("scrollPanel");
+      if (!scrollPanel) return;
+
+      const saved = localStorage.getItem("scrollPanelScroll");
+      if (saved !== null) {
+        scrollPanel.scrollTop = parseInt(saved, 10);
+      }
+    }
+
+    window.addEventListener("load", () => {
+      installScrollSaver();
+      setTimeout(restoreScrollPosition, 300);
+    });
+  </script>
+
+</body>
+
+</html>

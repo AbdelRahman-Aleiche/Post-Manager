@@ -1,0 +1,242 @@
+* {
+    margin: 0px;
+    padding: 0px;
+    box-sizing: border-box;
+}
+
+.noselect {
+    -webkit-touch-callout: none;
+    /* iOS Safari */
+    -webkit-user-select: none;
+    /* Safari */
+    -khtml-user-select: none;
+    /* Konqueror HTML */
+    -moz-user-select: none;
+    /* Old versions of Firefox */
+    -ms-user-select: none;
+    /* Internet Explorer/Edge */
+    user-select: none;
+    /* Non-prefixed version, currently
+       supported by Chrome, Edge, Opera and Firefox */
+    cursor: default;
+}
+
+#main {
+    padding: 8px;
+    max-width: 1200px;
+    min-width: 360px;
+    min-height: 450px;
+    margin: 0 auto;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-start;
+    gap: 8px;
+    height: 100vh;
+    background-color: rgb(239, 239, 239);
+    overflow-y: scroll;
+    overflow: hidden;
+
+}
+
+#header {
+  border: 1px solid #ccc;
+  border-radius: 9px;
+  background-color: white;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  height: 60px;
+  padding: 8px 16px;
+}
+
+#headerLeft {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+#headerRight {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+
+#content {
+    height: 1px;
+    flex:1;
+    border: 1px solid #ccc;
+    border-radius: 9px;
+    width: 100%;
+    background-color: white;
+    padding-bottom: 8px; 
+}
+
+#forms {
+    height: 100%;
+    overflow-x: hidden;
+    overflow-y: scroll;
+    overflow-y: auto;
+    scrollbar-gutter: stable;
+}
+
+#scrollPanel {
+    height: 100%;
+    overflow-x: hidden;
+    overflow-y: scroll;
+    overflow-y: auto;
+    scrollbar-gutter: stable;
+    scroll-snap-type: y mandatory;
+}
+#itemsPanel {
+    margin: auto;
+
+    width: 100%;
+    max-width: 1600px;
+    display: flex;
+    flex-direction: column-reverse;
+}
+::-webkit-scrollbar {
+    width: 16px;
+}
+
+::-webkit-scrollbar-track {
+    box-shadow: inset 0 0 6px rgba(0, 0, 0, 0.3);
+    border-radius: 10px;
+}
+
+::-webkit-scrollbar-thumb {
+    border-radius: 10px;
+    box-shadow: inset 0 0 6px rgba(0, 0, 0, 0.5);
+}
+
+.waitingGifcontainer {
+    text-align: center;
+    margin: auto;
+}
+
+.waitingGif {
+    height: 100px;
+}
+
+.cmdIcon {
+    font-size: 1.5rem;
+    -webkit-text-stroke-color: white;
+    -webkit-text-fill-color: rgb(0, 87, 204);
+    text-align: center;
+    margin: 8px;
+    cursor: pointer;
+}
+
+.titlePost {
+    font-weight: bold;
+}
+
+.menuIcon {
+    -webkit-text-fill-color: rgb(0, 87, 204);
+}
+
+.menuItemLayout {
+    display: grid;
+    grid-template-columns: 35px auto;
+    align-items: center;
+}
+
+.appLogo {
+    height: 40px;
+}
+
+@media screen and (min-width:650px) {
+
+    .BookmarkLayout {
+        grid-template-columns: auto 30%;
+    }
+}
+
+form {
+    padding: 20px;
+    max-width: 350px;
+    margin: auto;
+}
+
+.errorContainer {
+    font-size: 1.2rem;
+    width: 100%;
+    margin: auto;
+    text-align: center;
+    color: red;
+    padding: 20px;
+}
+
+.aboutContainer {
+    padding: 20px;
+    text-align: center;
+}
+
+.aboutContainer p {
+    font-size: 1.2rem;
+    text-align: left;
+}
+
+input {
+    margin-bottom: 20px !important;
+}
+
+a {
+    text-decoration: none !important;
+    color: darkgreen !important;
+}
+
+
+label {
+    font-weight: bold;
+}
+
+.selected {
+    background-color: #ccc;
+}
+
+#dynamicSearchBar {
+  position: relative;
+  width: 100%;
+  max-width: 500px;
+  margin: 0 auto;     
+  padding: 3px 0px 0px 0px;         
+  box-sizing: border-box; 
+  height: 45px;
+}
+
+#dynamicSearchContainer {
+  position: relative;
+  width: 100%;
+}
+
+#dynamicSearchInput {
+  width: 100%;
+  padding-right: 40px; 
+  box-sizing: border-box; 
+  margin: 0;   
+}
+
+#clearSearch {
+  position: absolute;
+  right: 10px;
+  top: 10px;
+  color: #2a56ff;
+  cursor: pointer;
+}
+
+#clearSearch:hover {
+  color: #000;
+}
+.highlight {
+    background-color: yellow;
+    font-weight: bold;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(-5px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+

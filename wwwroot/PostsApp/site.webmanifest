@@ -1,0 +1,15 @@
+{
+    "name": "Posts Manager",
+    "short_name": "Posts Manager",
+    "icons": [
+        {
+            "src": "news-logo.png",
+            "sizes": "any",
+            "type": "image/png",
+            "purpose": "any"
+        }
+    ],
+    "theme_color": "#ffffff",
+    "background_color": "#ffffff",
+    "display": "standalone"
+}
